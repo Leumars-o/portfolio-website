@@ -25,6 +25,17 @@ Portraits are in `src/assets/personal/` (WebP, converted from the originals with
 
 Copy `.env.example` to `.env` and add EmailJS keys to send messages directly. Without the keys, the form validates and then opens the visitor's email app with the message pre-filled.
 
+## Deploy (cPanel)
+
+`.cpanel.yml` copies the committed `dist/` into `/home/polyavtq/samuelokechukwu.dev/` (the addon domain's document root). cPanel does not build the site, so before pushing:
+
+```bash
+npm run build
+git add dist && git commit -m "Build"
+```
+
+Then in cPanel → Git Version Control → this repo → Pull or Deploy: **Update from Remote**, then **Deploy HEAD Commit**. Old hashed files in `assets/` are not removed by the deploy; they are harmless.
+
 ## Motion notes
 
 - Everything respects `prefers-reduced-motion`: no preloader, no smooth scroll, no scroll animations.

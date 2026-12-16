@@ -1,0 +1,9 @@
+---
+# cPanel Git Version Control deployment for samuelokechukwu.dev (addon domain).
+# cPanel does not run the build: deploy the committed dist/ (run `npm run build`
+# and commit dist/ before pushing).
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/polyavtq/samuelokechukwu.dev/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R dist/. $DEPLOYPATH
