@@ -1,48 +1,47 @@
-import { BrowserRouter } from 'react-router-dom';
-import {
-  About,
-  Contact,
-  Experience,
-  Hero,
-  Navbar,
-  Tech,
-  Projects,
-} from './components';
+import { useEffect, useState } from 'react';
+import { startSmoothScroll, ScrollTrigger } from './lib/motion';
+import Preloader from './components/Preloader';
+import Cursor from './components/Cursor';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Tech from './components/Tech';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Education from './components/Education';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
-const App = () => {
+export default function App() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => startSmoothScroll(), []);
+
+  // Web fonts change text metrics; re-measure scroll triggers once they land.
+  useEffect(() => {
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  }, []);
+
   return (
-    <BrowserRouter>
-      <div className="relative z-0">
-        <div>
-          <Navbar />
-          <Hero />
-        </div>
-
-        <div className="bg-about bg-cover bg-center bg-no-repeat">
-          <About />
-        </div>
-
-        <div className="bg-tech bg-cover bg-center bg-no-repeat pb-10">
-          <Tech />
-        </div>
-
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        Skip to content
+      </a>
+      <Preloader onDone={() => setReady(true)} />
+      <Cursor />
+      <Navbar />
+      <main id="main">
+        <Hero ready={ready} />
+        <About />
+        <Tech />
         <Projects />
-
-        <div
-          className="bg-experience bg-cover bg-center bg-no-repeat 
-            rounded-tl-[150px] rounded-br-[150px]">
-          <div
-            className="bg-experienceLight bg-cover bg-center 
-            bg-no-repeat rounded-tl-[150px] rounded-br-[130px]">
-            <Experience />
-          </div>
-        </div>
-        <div className="relative z-0">
-          <Contact />
-        </div>
-      </div>
-    </BrowserRouter>
+        <Experience />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
-};
-
-export default App;
+}

@@ -1,66 +1,38 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  mode: 'jit',
+module.exports = {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        primary: '#050816',
-        secondary: '#aaa6c3',
-        tertiary: '#151030',
-        'black-100': '#100d25',
-        'black-200': '#090325',
-        'white-100': '#f3f3f3',
-        flashWhite: '#f4f4f6',
-        platinum: '#e6e6e9',
-        platinumLight: '#f4f4f5',
-        timberWolf: '#d4d4d8',
-        taupe: '#9999a1',
-        silver: '#d6d6d6',
-        dim: '#66666e',
-        battleGray: '#858585',
-        french: '#b5b5ba',
-        night: '#141414',
-        jet: '#292929',
-        jetLight: '#333333',
-        jetGray: '#6d6d74',
-        richBlack: '#2e2e2e',
-        eerieBlack: '#1f1f1f',
-        onyx: '#5b5b5b',
-      },
-      boxShadow: {
-        card: '0px 35px 120px -15px #1f1f1f',
-        cardLight: '0px 19px 38px #eaeaec, 0px 15px 12px #eaeaec',
-      },
-      screens: {
-        xs: '450px',
-        sm: '640px',
-        md: '768px',
-        xmd: '900px',
-        lg: '1025px',
-        xl: '1280px',
-        '2xl': '1536px',
-        '3xl': '1800px',
-      },
-      backgroundImage: {
-        about:
-          'linear-gradient(165deg, rgba(244,244,246,1) 100%, rgba(122,122,122,1) 100%)',
-        experience:
-          "linear-gradient(135deg, rgba(244,244,246,0.5) 60%, rgba(10,10,10,0.2) 100%),url('/src/assets/backgrounds/white-abstract.png')",
-        experienceLight:
-          'linear-gradient(137deg, rgba(244,244,246,0.5) 60%, rgba(10,10,10,0.9) 60%)',
-        hero: 'linear-gradient(135deg, rgba(244,244,246,0.8) 60%, rgba(10,10,10,0.95) 60%)',
-        'hero-mobile':
-          'linear-gradient(137deg, rgba(244,244,246,0.8) 60%, rgba(10,10,10,1) 60%)',
-        tech: "linear-gradient(165deg, rgba(20,20,20,0.8) 100%, rgba(109,109,116,0.8) 100%), url('/src/assets/backgrounds/nairobi.png')",
+        accent: '#ff4500',
+        ink: '#0b0b0a',
+        charcoal: '#161716',
+        dim: '#817f79',
+        line: '#d9d7d0',
+        mist: '#eae9e5',
+        paper: '#fefcf6',
       },
       fontFamily: {
-        arenq: ['Arenq'],
-        beckman: ['Beckman'],
-        mova: ['Mova'],
-        overcameBold: ['Overcame Bold'],
-        overcameOutline: ['Overcame Outline'],
-        poppins: ['Poppins', 'sans-serif'],
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        // fluid scale, modelled on clamp() type ramps
+        'display-xl': ['clamp(4.25rem, 14vw, 13.5rem)', { lineHeight: '0.86', letterSpacing: '-0.055em' }],
+        display: ['clamp(3.25rem, 9vw, 8.5rem)', { lineHeight: '0.9', letterSpacing: '-0.05em' }],
+        h1: ['clamp(2.75rem, 6vw, 5.65rem)', { lineHeight: '0.95', letterSpacing: '-0.045em' }],
+        h2: ['clamp(2.1rem, 4.2vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.04em' }],
+        h3: ['clamp(1.6rem, 2.6vw, 2.5rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+        h4: ['clamp(1.35rem, 2vw, 2rem)', { lineHeight: '1.2', letterSpacing: '-0.02em' }],
+      },
+      borderRadius: {
+        xs: '0.25rem',
+      },
+      transitionTimingFunction: {
+        expo: 'cubic-bezier(.16,1,.3,1)',
+      },
+      screens: {
+        xs: '420px',
       },
     },
   },

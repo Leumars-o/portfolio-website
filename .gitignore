@@ -1,1 +1,12 @@
 node_modules
+.env
+.env.local
+.env.*.local
+
+# Local reference material and original photos (not part of the site)
+Shortscut*
+Screen Recording*
+WhatsApp Image*
+
+# Source copy of the CV (served copy lives in public/)
+/*.pdf

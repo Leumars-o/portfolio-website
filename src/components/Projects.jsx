@@ -1,157 +1,137 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { SectionWrapper } from '../hoc';
-import { styles } from '../styles';
-import { github, pineapple, pineappleHover } from '../assets';
-import { projects } from '../constants';
-import { fadeIn, textVariant, staggerContainer } from '../utils/motion';
+import { useRef } from 'react';
+import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion';
+import { projects } from '../content';
+import SectionHead from './SectionHead';
+import ProjectArt from './ProjectArt';
+import RevealText from './ui/RevealText';
+import Magnetic from './ui/Magnetic';
+import { Arrow } from './ui/Icon';
 
-const ProjectCard = ({
-  id,
-  name,
-  description,
-  image,
-  repo,
-  demo,
-  index,
-  active,
-  handleClick,
-}) => {
+const TAB_H = 2.4; // rem; height of a folder tab, also the stacking offset
+
+// Folder tab positions, so stacked tabs stay readable.
+const tabLeft = (i) => `${4 + ((i * 23) % 70)}%`;
+
+function ProjectCard({ project, index, total }) {
+  const { name, kind, description, detail, tags, link, art, theme, slug } = project;
   return (
-    <motion.div
-      variants={fadeIn('right', 'spring', index * 0.5, 0.75)}
-      className={`relative ${
-        active === id ? 'lg:flex-[3.5] flex-[10]' : 'lg:flex-[0.5] flex-[2]'
-      } flex items-center justify-center min-w-[170px] 
-      h-[420px] cursor-pointer card-shadow`}
-      onClick={() => handleClick(id)}>
+    <article
+      data-card
+      className="sticky"
+      style={{
+        top: `calc(var(--nav-h) + ${index * TAB_H}rem + ${TAB_H}rem)`,
+        zIndex: index + 1,
+        marginBottom: index === total - 1 ? 0 : '18vh',
+      }}
+      aria-labelledby={`project-${slug}`}>
       <div
-        className="absolute top-0 left-0 z-10 bg-jetLight 
-      h-full w-full opacity-[0.5] rounded-[24px]"></div>
-
-      <img
-        src={image}
-        alt={name}
-        className="absolute w-full h-full object-cover rounded-[24px]"
-      />
-
-      {active !== id ? (
-        <div className="flex items-center justify-start pr-[4.5rem]">
-          <h3
-            className="font-extrabold font-beckman uppercase w-[200px] h-[30px] 
-        whitespace-nowrap sm:text-[27px] text-[18px] text-timberWolf tracking-[1px]
-        absolute z-0 lg:bottom-[7rem] lg:rotate-[-90deg] lg:origin-[0,0]
-        leading-none z-20">
-            {name}
-          </h3>
+        data-card-inner
+        className="relative origin-top rounded-[0.6rem]"
+        style={{ backgroundColor: theme.bg, color: theme.ink }}>
+        {/* darkens slightly as the next card covers this one */}
+        <div data-card-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[0.6rem] bg-ink opacity-0" />
+        {/* folder tab */}
+        <div
+          className="absolute -top-[2.35rem] flex h-[2.4rem] items-center rounded-t-[0.6rem] px-4 font-mono text-[0.72rem] uppercase tracking-[0.06em]"
+          style={{ left: tabLeft(index), backgroundColor: theme.bg }}>
+          work › {slug}
         </div>
-      ) : (
-        <>
-          <div
-            className="absolute bottom-0 p-8 justify-start w-full 
-            flex-col bg-[rgba(122,122,122,0.5)] rounded-b-[24px] z-20">
-            <div className="absolute inset-0 flex justify-end m-3">
-              <div
-                onClick={() => window.open(repo, '_blank')}
-                className="bg-night sm:w-11 sm:h-11 w-10 h-10 rounded-full 
-                  flex justify-center items-center cursor-pointer
-                  sm:opacity-[0.9] opacity-[0.8]">
-                <img
-                  src={github}
-                  alt="source code"
-                  className="w-4/5 h-4/5 object-contain"
-                />
-              </div>
-            </div>
 
-            <h2
-              className="font-bold sm:text-[32px] text-[24px] 
-              text-timberWolf uppercase font-beckman sm:mt-0 -mt-[1rem]">
-              {name}
-            </h2>
-            <p
-              className="text-silver sm:text-[14px] text-[12px] 
-              max-w-3xl sm:leading-[24px] leading-[18px]
-              font-poppins tracking-[1px]">
-              {description}
+        <div className="grid min-h-[min(74svh,720px)] gap-6 p-6 md:grid-cols-12 md:gap-8 md:p-10">
+          <div className="flex flex-col md:col-span-6">
+            <p className="eyebrow opacity-70">
+              {String(index + 1).padStart(2, '0')} · {kind}
             </p>
-            <button
-              className="live-demo flex justify-between 
-              sm:text-[16px] text-[14px] text-timberWolf 
-              font-bold font-beckman items-center py-5 pl-2 pr-3 
-              whitespace-nowrap gap-1 sm:w-[138px] sm:h-[50px] 
-              w-[125px] h-[46px] rounded-[10px] glassmorphism 
-              sm:mt-[22px] mt-[16px] hover:bg-battleGray 
-              hover:text-eerieBlack transition duration-[0.2s] 
-              ease-in-out"
-              onClick={() => window.open(demo, '_blank')}
-              onMouseOver={() => {
-                document
-                  .querySelector('.btn-icon')
-                  .setAttribute('src', pineappleHover);
-              }}
-              onMouseOut={() => {
-                document
-                  .querySelector('.btn-icon')
-                  .setAttribute('src', pineapple);
-              }}>
-              <img
-                src={pineapple}
-                alt="pineapple"
-                className="btn-icon sm:w-[34px] sm:h-[34px] 
-                  w-[30px] h-[30px] object-contain"
-              />
-              LIVE DEMO
-            </button>
+            <h3
+              id={`project-${slug}`}
+              className="mt-4 text-[clamp(2.6rem,6.4vw,6.25rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em]">
+              {name}
+            </h3>
+            <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed md:text-lg">{description}</p>
+            {detail && <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed opacity-75">{detail}</p>}
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {tags.map((t) => (
+                <li key={t} className="chip" style={{ borderColor: 'currentColor' }}>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-8">
+              {link && (
+                <Magnetic>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="Open"
+                    className="inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition-transform duration-500 ease-expo hover:scale-[1.04]"
+                    style={{ backgroundColor: theme.ink, color: theme.bg }}>
+                    {link.label} <Arrow />
+                  </a>
+                </Magnetic>
+              )}
+            </div>
           </div>
-        </>
-      )}
-    </motion.div>
+          <div
+            className="order-first h-[26svh] md:order-none md:col-span-6 md:h-auto"
+            aria-hidden="true">
+            <ProjectArt type={art} />
+          </div>
+        </div>
+      </div>
+    </article>
   );
-};
+}
 
-const Projects = () => {
-  const [active, setActive] = useState('project-2');
+export default function Projects() {
+  const ref = useRef(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const cards = gsap.utils.toArray('[data-card]', ref.current);
+
+      cards.forEach((card, i) => {
+        // Draw the illustration on when the card arrives.
+        const lines = card.querySelectorAll('.draw-in');
+        if (lines.length) {
+          gsap.from(lines, {
+            drawSVG: 0,
+            duration: 1.6,
+            stagger: 0.015,
+            ease: 'power2.inOut',
+            scrollTrigger: { trigger: card, start: 'top 75%', once: true },
+          });
+        }
+        // Earlier cards sink back as the next one slides over them.
+        const next = cards[i + 1];
+        if (next) {
+          // Explicit from-values: tweening from an unset value would start at 0
+          // (an earlier `filter: brightness()` tween blacked the card out this way).
+          const scrub = { trigger: next, start: 'top bottom', end: 'top 30%', scrub: true };
+          gsap.fromTo(card.querySelector('[data-card-inner]'), { scale: 1 }, { scale: 0.94, ease: 'none', scrollTrigger: scrub });
+          gsap.fromTo(card.querySelector('[data-card-shade]'), { opacity: 0 }, { opacity: 0.08, ease: 'none', scrollTrigger: scrub });
+        }
+      });
+    },
+    { scope: ref }
+  );
 
   return (
-    <div className="-mt-[6rem]">
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>Case Studies</p>
-        <h2 className={`${styles.sectionHeadTextLight}`}>Projects.</h2>
-      </motion.div>
+    <section id="projects" ref={ref} className="section-pad relative bg-paper">
+      <div className="wrap">
+        <SectionHead index={3} eyebrow="Case studies" title="Projects" count={projects.filter((p) => p.art !== 'github').length}>
+          <RevealText as="p" className="mt-6 max-w-xl text-lg text-ink/70">
+            A selection of things I&apos;ve built, with what each one does and how it was made.
+          </RevealText>
+        </SectionHead>
 
-      <div className="w-full flex">
-        <motion.p
-          variants={fadeIn('', '', 0.1, 1)}
-          className="mt-4 text-taupe text-[18px] max-w-3xl leading-[30px]">
-          These projects demonstrate my expertise with practical examples of
-          some of my work, including brief descriptions and links to code
-          repositories and live demos. They showcase my ability to tackle
-          intricate challenges, adapt to various technologies, and efficiently
-          oversee projects.
-        </motion.p>
-      </div>
-
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.25 }}
-        className={`${styles.innerWidth} mx-auto flex flex-col`}>
-        <div className="mt-[50px] flex lg:flex-row flex-col min-h-[70vh] gap-5">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              index={index}
-              {...project}
-              active={active}
-              handleClick={setActive}
-            />
+        <div className="mt-20 md:mt-28">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={i} total={projects.length} />
           ))}
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
-};
-
-export default SectionWrapper(Projects, 'projects');
+}

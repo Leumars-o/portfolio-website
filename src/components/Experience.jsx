@@ -1,134 +1,110 @@
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from 'react-vertical-timeline-component';
-import { motion } from 'framer-motion';
-import 'react-vertical-timeline-component/style.min.css';
-import { styles } from '../styles';
-import { experiences } from '../constants';
-import { SectionWrapper } from '../hoc';
-import { download, downloadHover, resume } from '../assets';
-import { textVariant } from '../utils/motion';
+import { useRef, useState } from 'react';
+import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from '../lib/motion';
+import { experiences, site } from '../content';
+import SectionHead from './SectionHead';
+import Magnetic from './ui/Magnetic';
+import { Arrow } from './ui/Icon';
 
-const ExperienceCard = ({ experience }) => (
-  <VerticalTimelineElement
-    contentStyle={{
-      background: '#eaeaec',
-      color: '#292929',
-      boxShadow:
-        'rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
-    }}
-    contentArrowStyle={{
-      borderRight: '7px solid  #232631',
-    }}
-    date={
-      <div>
-        <h3 className="text-dim text-[18px] font-bold font-beckman">
-          {experience.date}
-        </h3>
-      </div>
-    }
-    iconStyle={{ background: experience.iconBg }}
-    icon={
-      <div className="flex justify-center items-center w-full h-full">
-        <img
-          src={experience.icon}
-          alt={experience.company_name}
-          className="w-[60%] h-[60%] object-contain"
-        />
-      </div>
-    }>
-    <div>
-      <h3 className="text-jetLight text-[24px] font-bold font-beckman tracking-[2px]">
-        {experience.title}
-      </h3>
-      <p
-        className="text-taupe text-[22px] font-semibold font-overcameBold tracking-[1px]"
-        style={{ margin: 0 }}>
-        {experience.company_name}
-      </p>
-    </div>
-  </VerticalTimelineElement>
-);
+function Row({ item, index, open, onToggle }) {
+  const panelRef = useRef(null);
+  const id = `exp-${index}`;
 
-const Experience = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} sm:pl-16 pl-[2rem]`}>
-          What I've done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} sm:pl-16 pl-[2rem]`}>
-          Work Experience.
-        </h2>
-      </motion.div>
-
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline className="vertical-timeline-custom-line">
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
-          ))}
-          <VerticalTimelineElement
-            contentStyle={{
-              background: '#eaeaec',
-              color: '#292929',
-              boxShadow:
-                'rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-            contentArrowStyle={{
-              borderRight: '7px solid  #232631',
-            }}
-            iconStyle={{ background: '#333333' }}
-            icon={
-              <div className="flex justify-center items-center w-full h-full">
-                <img
-                  src={resume}
-                  alt="resume"
-                  className="w-[45%] h-[45%] object-contain"
-                />
-              </div>
-            }>
-            <button
-              className="live-demo flex justify-between 
-              sm:text-[18px] text-[14px] text-timberWolf 
-              font-bold font-beckman items-center py-5 pl-3 pr-3 
-              whitespace-nowrap gap-1 sm:w-[148px] sm:h-[58px] 
-              w-[125px] h-[46px] rounded-[10px] bg-jetLight 
-              sm:mt-[22px] mt-[16px] hover:bg-battleGray 
-              hover:text-eerieBlack transition duration-[0.2s] 
-              ease-in-out"
-              onClick={() =>
-                window.open(
-                  'resume link', //paste the link to your resume here
-                  '_blank'
-                )
-              }
-              onMouseOver={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', downloadHover);
-              }}
-              onMouseOut={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', download);
-              }}>
-              MY RESUME
-              <img
-                src={download}
-                alt="download"
-                className="download-btn sm:w-[26px] sm:h-[26px] 
-                w-[23px] h-[23px] object-contain"
-              />
-            </button>
-          </VerticalTimelineElement>
-        </VerticalTimeline>
-      </div>
-    </>
+  useGSAP(
+    () => {
+      const panel = panelRef.current;
+      const reduce = prefersReducedMotion();
+      gsap.to(panel, {
+        height: open ? 'auto' : 0,
+        duration: reduce ? 0 : 0.9,
+        ease: 'expo',
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+      if (open && !reduce) {
+        gsap.fromTo(
+          panel.querySelectorAll('li'),
+          { y: 16, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.8, delay: 0.1 }
+        );
+      }
+    },
+    { dependencies: [open] }
   );
-};
 
-export default SectionWrapper(Experience, 'work');
+  return (
+    <li className="border-t border-ink/15 last:border-b">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={onToggle}
+          className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-7 text-left md:grid-cols-12 md:py-9">
+          <span className="eyebrow col-span-2 text-dim md:col-span-3">
+            {item.start} — {item.end}
+          </span>
+          <span className="col-start-1 row-start-2 text-h3 font-semibold transition-transform duration-700 ease-expo group-hover:translate-x-2 md:col-span-5 md:col-start-auto md:row-start-auto">
+            {item.role}
+          </span>
+          <span className="col-start-1 row-start-3 text-base text-ink/70 md:col-span-3 md:col-start-auto md:row-start-auto">
+            {item.company}
+            <span className="block text-sm text-dim">{item.location}</span>
+          </span>
+          <span className="col-start-2 row-start-2 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
+            <span
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 ease-expo ${
+                open ? 'rotate-45 border-accent bg-accent text-paper' : 'border-ink/20 group-hover:border-ink'
+              }`}>
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M8 2v12M2 8h12" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </h3>
+      <div id={id} ref={panelRef} className="h-0 overflow-hidden" role="region" aria-label={`${item.role}, ${item.company}`}>
+        <ul className="grid gap-3 pb-10 md:grid-cols-12">
+          {item.points.map((p) => (
+            <li key={p} className="flex gap-3 text-[1.02rem] leading-relaxed text-ink/80 md:col-span-8 md:col-start-4">
+              <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+export default function Experience() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <section id="experience" className="section-pad relative bg-paper">
+      <div className="wrap">
+        <SectionHead index={4} eyebrow="What I've done so far" title="Work Experience">
+          {site.cvUrl && (
+            <div className="mt-8">
+              <Magnetic>
+                <a href={site.cvUrl} download="Samuel-Okechukwu-CV.pdf" className="btn btn-ghost">
+                  Download CV <Arrow direction="down" />
+                </a>
+              </Magnetic>
+            </div>
+          )}
+        </SectionHead>
+
+        <ol className="mt-16 md:mt-24">
+          {experiences.map((item, i) => (
+            <Row
+              key={item.company}
+              item={item}
+              index={i}
+              open={openIndex === i}
+              onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
+            />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
