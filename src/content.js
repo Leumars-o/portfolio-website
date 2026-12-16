@@ -130,7 +130,21 @@ export const skills = [
 ];
 
 // `art` picks the illustration in ProjectArt.jsx; `theme` the card colours.
+// `links`: the first is the filled button, the rest are outlined.
 export const projects = [
+  {
+    slug: 'second-screen-copilot',
+    name: 'Second Screen Copilot',
+    kind: 'AI · In development',
+    description:
+      'A real-time copilot for live calls. A light agent on the PC reads the screen and the conversation, and answers stream to your phone, so nothing ever shows up in a screen-share.',
+    detail:
+      'Local-first: screen text from accessibility APIs with OCR fallback, separate mic and system-audio transcripts, a decision model that picks when to answer, and an end-to-end encrypted relay to the phone. Target: under 1.5 s to the first word.',
+    tags: ['Rust', 'Tauri', 'Next.js', 'Speech-to-text', 'LLM routing'],
+    links: [{ label: 'View on GitHub', url: 'https://github.com/Leumars-o/second-screen-copilot' }],
+    art: 'copilot',
+    theme: { bg: '#f4dccb', ink: '#8a2c0d' },
+  },
   {
     slug: 'verdger-ai',
     name: 'Verdger AI',
@@ -139,7 +153,10 @@ export const projects = [
       "A Python-based AI trading agent that works inside Telegram. It analyses crypto market data, spots trends and suggests trades based on each user's risk tolerance.",
     detail: 'Winner, AI Agents category, The Africa Hack (February 2025).',
     tags: ['Python', 'AI agent', 'Telegram bot'],
-    link: { label: 'View on Devpost', url: 'https://devpost.com/software/verdger-ai' },
+    links: [
+      { label: 'View on Devpost', url: 'https://devpost.com/software/verdger-ai' },
+      { label: 'GitHub', url: 'https://github.com/Leumars-o/Sol_trading_agent' },
+    ],
     art: 'trading',
     theme: { bg: '#d9e4c3', ink: '#24400f' },
   },
@@ -152,7 +169,7 @@ export const projects = [
     detail:
       'My part: tuned serving performance, built multi-turn conversation flows, designed model evaluations and traced latency problems through the full pipeline.',
     tags: ['vLLM', 'PyTorch', 'CUDA', 'NLP', 'ASR', 'TTS'],
-    link: null,
+    links: [],
     art: 'pipeline',
     theme: { bg: '#dcd5f6', ink: '#3a1fc1' },
   },
@@ -165,9 +182,38 @@ export const projects = [
     detail:
       'My part: built the scraping, data cleaning and database workflows, improving matching accuracy by 25% and cutting system failures by 40%.',
     tags: ['Python', 'Django', 'Web scraping', 'Webhooks'],
-    link: null,
+    links: [],
     art: 'matching',
     theme: { bg: '#cde3d6', ink: '#145c3a' },
+  },
+  {
+    slug: 'o2c-bridge',
+    name: 'O2C-Bridge',
+    kind: 'Integration service',
+    description:
+      'An order-to-cash integration service. Orders come in from a store, are paid through Stripe, invoiced in an ERP and synced to a CRM and a carrier, and it recovers when those systems drift apart.',
+    detail:
+      'Webhooks land in a deduplicating inbox; every outbound call goes through a transactional outbox with retries and dead-lettering; money lives in an append-only ledger; a reconciler proposes fixes, and an ops portal replays them with an audit trail.',
+    tags: ['Python', 'Django', 'Celery', 'PostgreSQL', 'Redis', 'Stripe'],
+    links: [{ label: 'View on GitHub', url: 'https://github.com/Leumars-o/o2c-bridge' }],
+    art: 'o2c',
+    theme: { bg: '#d4e2ee', ink: '#123a63' },
+  },
+  {
+    slug: 'onchain-invoicing',
+    name: 'On-chain Invoicing',
+    kind: 'Smart contract · Stacks',
+    description:
+      'A Clarity smart contract for creating and paying invoices on the Stacks blockchain, with a web app (Luna) for generating and paying them.',
+    detail:
+      'Standard invoices are paid in full by one named payer; flexible invoices can be paid in parts by anyone, never past the total. Self-payment is blocked.',
+    tags: ['Clarity', 'Stacks', 'Smart contracts'],
+    links: [
+      { label: 'Live demo', url: 'https://luna-pearl-rho.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/Leumars-o/onchain-invoicing' },
+    ],
+    art: 'invoice',
+    theme: { bg: '#efe2b4', ink: '#5a4200' },
   },
   {
     slug: 'more',
@@ -176,7 +222,7 @@ export const projects = [
     description: 'Experiments, tools and side projects, all in the open.',
     detail: '',
     tags: ['github.com/Leumars-o'],
-    link: { label: 'Open GitHub', url: 'https://github.com/Leumars-o' },
+    links: [{ label: 'Open GitHub', url: 'https://github.com/Leumars-o' }],
     art: 'github',
     theme: { bg: '#ff4500', ink: '#fefcf6' },
   },

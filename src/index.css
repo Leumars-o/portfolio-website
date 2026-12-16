@@ -217,3 +217,18 @@ html.lenis body {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
 }
+
+/* Stacked project cards: tall, but never taller than the space left under
+   their sticky offset, so the buttons stay on screen while a card is stuck. */
+@media (min-width: 768px) {
+  .card-body {
+    min-height: min(72svh, 700px, calc(100svh - var(--card-top) - 1.5rem));
+  }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}

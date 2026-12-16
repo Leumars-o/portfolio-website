@@ -175,7 +175,136 @@ function GithubArt() {
   );
 }
 
-const ART = { trading: Trading, pipeline: Pipeline, matching: Matching, github: GithubArt };
+
+function Copilot() {
+  // Laptop (call + screen) -> encrypted link -> phone with a streaming answer.
+  return (
+    <svg viewBox="0 0 400 320" className="draw h-full w-full" {...common}>
+      {/* laptop */}
+      <rect className="draw-in" x="20" y="70" width="210" height="135" rx="8" />
+      <path className="draw-in" d="M5 220 H245 l-12 14 H17 Z" />
+      {/* call tiles on screen */}
+      <rect className="draw-in" x="34" y="84" width="88" height="56" rx="4" />
+      <rect className="draw-in" x="128" y="84" width="88" height="56" rx="4" />
+      <circle className="draw-in" cx="78" cy="106" r="10" />
+      <path className="draw-in" d="M62 136 q16 -16 32 0" />
+      <circle className="draw-in" cx="172" cy="106" r="10" />
+      <path className="draw-in" d="M156 136 q16 -16 32 0" />
+      {/* live transcript waveform */}
+      <g transform="translate(36 158)">
+        {Array.from({ length: 28 }, (_, i) => (
+          <rect key={i} className="wave-bar" x={i * 6.4} y="0" width="2.5" height="26" rx="1.25" fill="currentColor" stroke="none" style={{ animationDelay: `${(i % 9) * -0.12}s` }} />
+        ))}
+      </g>
+      {/* encrypted relay */}
+      <path className="flow" d="M245 140 C275 140 278 120 300 120" />
+      <g transform="translate(258 110)">
+        <rect className="draw-in" x="0" y="6" width="14" height="11" rx="2" />
+        <path className="draw-in" d="M3 6 v-3 a4 4 0 0 1 8 0 v3" />
+      </g>
+      {/* phone */}
+      <rect className="draw-in" x="300" y="40" width="84" height="170" rx="14" />
+      <line className="draw-in" x1="332" y1="52" x2="352" y2="52" />
+      <g fill="currentColor" stroke="none">
+        <rect x="312" y="74" width="52" height="5" rx="2.5" opacity="0.9" />
+        <rect x="312" y="86" width="60" height="5" rx="2.5" opacity="0.9" />
+        <rect x="312" y="98" width="44" height="5" rx="2.5" opacity="0.9" />
+        <rect x="312" y="116" width="58" height="5" rx="2.5" opacity="0.5" />
+        <rect x="312" y="128" width="36" height="5" rx="2.5" opacity="0.5" />
+        <rect className="caret" x="351" y="127" width="2" height="8" />
+      </g>
+      <g fontFamily="Geist Mono, monospace" fontSize="10" fill="currentColor" stroke="none">
+        <text x="20" y="58">LIVE CALL · SCREEN + AUDIO</text>
+        <text x="300" y="232">&lt; 1.5 s</text>
+        <text x="300" y="246" fontSize="9" opacity="0.6">to first word</text>
+      </g>
+    </svg>
+  );
+}
+
+function O2C() {
+  // Store -> inbox -> outbox -> ERP / CRM / carrier, with a retry loop and a ledger.
+  const box = (x, y, w, label) => (
+    <g key={label}>
+      <rect className="draw-in" x={x} y={y} width={w} height="38" rx="5" />
+      <text x={x + w / 2} y={y + 24} textAnchor="middle" fontFamily="Geist Mono, monospace" fontSize="11" letterSpacing="1" fill="currentColor" stroke="none">
+        {label}
+      </text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 400 320" className="draw h-full w-full" {...common}>
+      {box(16, 40, 80, 'STORE')}
+      {box(16, 100, 80, 'STRIPE')}
+      {box(140, 70, 90, 'INBOX')}
+      {box(140, 160, 90, 'OUTBOX')}
+      {box(290, 110, 94, 'ERP')}
+      {box(290, 170, 94, 'CRM')}
+      {box(290, 230, 94, 'CARRIER')}
+      <path className="flow" d="M96 59 C118 59 118 89 140 89" />
+      <path className="flow" d="M96 119 C118 119 118 89 140 89" />
+      <path className="flow" d="M185 108 V160" />
+      <path className="flow" d="M230 179 C262 179 262 129 290 129" />
+      <path className="flow" d="M230 179 H290" />
+      <path className="flow" d="M230 179 C262 179 262 249 290 249" />
+      {/* retry loop */}
+      <path className="draw-in" d="M160 198 C150 236 220 236 210 198" />
+      <path className="draw-in" d="M206 204 l4 -6 l5 5" />
+      <text x="164" y="252" fontFamily="Geist Mono, monospace" fontSize="9.5" fill="currentColor" stroke="none" opacity="0.7">retry · backoff</text>
+      {/* append-only ledger */}
+      <g transform="translate(16 190)">
+        <rect className="draw-in" width="92" height="88" rx="5" />
+        {[0, 1, 2, 3].map((r) => (
+          <line key={r} className="draw-in" x1="10" y1={34 + r * 14} x2={r === 3 ? 56 : 82} y2={34 + r * 14} />
+        ))}
+        <text x="10" y="20" fontFamily="Geist Mono, monospace" fontSize="10" fill="currentColor" stroke="none">LEDGER</text>
+      </g>
+      <g fontFamily="Geist Mono, monospace" fontSize="9.5" fill="currentColor" stroke="none">
+        <rect x="290" y="40" width="94" height="22" rx="11" fill="currentColor" />
+        <text x="302" y="55" fill="#d4e2ee">RECONCILED</text>
+      </g>
+    </svg>
+  );
+}
+
+function Invoice() {
+  // Invoice with a partial-payment bar, anchored to a chain of blocks.
+  return (
+    <svg viewBox="0 0 400 320" className="draw h-full w-full" {...common}>
+      <path className="draw-in" d="M110 24 H270 l24 24 V250 H110 Z" />
+      <path className="draw-in" d="M270 24 V48 H294" />
+      <g fontFamily="Geist Mono, monospace" fill="currentColor" stroke="none">
+        <text x="128" y="62" fontSize="13" letterSpacing="1.5">INVOICE #0042</text>
+        <text x="128" y="84" fontSize="10" opacity="0.7">type: flexible</text>
+        <text x="128" y="186" fontSize="10" opacity="0.7">paid 1,250 / 2,000 STX</text>
+        <text x="128" y="232" fontSize="16">2,000 STX</text>
+      </g>
+      {[106, 124, 142].map((y, i) => (
+        <line key={y} className="draw-in" x1="128" y1={y} x2={i === 2 ? 220 : 276} y2={y} />
+      ))}
+      <rect className="draw-in" x="128" y="196" width="148" height="10" rx="5" />
+      <rect x="128" y="196" width="92" height="10" rx="5" fill="currentColor" stroke="none" />
+      {/* chain of blocks */}
+      {[24, 112, 200, 288].map((x, i) => (
+        <g key={x}>
+          <rect className="draw-in" x={x} y="270" width="64" height="34" rx="4" fill="currentColor" fillOpacity={i === 2 ? 0.85 : 0.06} />
+          {i < 3 && <line className="draw-in" x1={x + 64} y1="287" x2={x + 88} y2="287" />}
+        </g>
+      ))}
+      <path className="flow" d="M202 250 V270" />
+    </svg>
+  );
+}
+
+const ART = {
+  trading: Trading,
+  pipeline: Pipeline,
+  matching: Matching,
+  github: GithubArt,
+  copilot: Copilot,
+  o2c: O2C,
+  invoice: Invoice,
+};
 
 export default function ProjectArt({ type }) {
   const Art = ART[type];

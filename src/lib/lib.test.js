@@ -69,6 +69,14 @@ describe('content', () => {
       expect(e.role && e.company && e.start && e.end).toBeTruthy();
     }
   });
+  it('gives every project known art and https links', () => {
+    const known = ['trading', 'pipeline', 'matching', 'github', 'copilot', 'o2c', 'invoice'];
+    for (const p of projects) {
+      expect(known, p.slug).toContain(p.art);
+      expect(Array.isArray(p.links), p.slug).toBe(true);
+      for (const l of p.links) expect(l.url, p.slug).toMatch(/^https:\/\//);
+    }
+  });
   it('only references icons that simple-icons ships', async () => {
     const icons = await import('simple-icons');
     for (const t of technologies) expect(icons[t.icon], t.name).toBeDefined();
