@@ -2,4 +2,11 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/polyavtq/samuelokechukwu.dev/
-    - /bin/cp -R dist/. $DEPLOYPATH
+
+    # cPanel does not build: copy the committed build output in dist/
+    # (existing docroot files such as .well-known and cgi-bin are left alone)
+    - /bin/cp -R dist/index.html dist/favicon.svg dist/samuel-okechukwu-cv.pdf dist/.htaccess dist/assets $DEPLOYPATH
+    # keep the docroot and copied files readable by the web server
+    - /bin/chmod 755 $DEPLOYPATH
+    - /bin/chmod -R u=rwX,go=rX ${DEPLOYPATH}assets
+    - /bin/chmod 644 ${DEPLOYPATH}index.html ${DEPLOYPATH}favicon.svg ${DEPLOYPATH}samuel-okechukwu-cv.pdf ${DEPLOYPATH}.htaccess
